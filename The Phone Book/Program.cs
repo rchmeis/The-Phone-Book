@@ -1,4 +1,5 @@
-﻿using System.ComponentModel;
+﻿using System.Collections.Concurrent;
+using System.ComponentModel;
 
 namespace The_Phone_Book
 {
@@ -8,13 +9,23 @@ namespace The_Phone_Book
         {
             Person p1 = new Person("Anders", "anders@andersen.dk", "55555555");
             Person p2 = new Person("Fie", "fie@andersen.dk", "44444444");
-            PhoneBook book = new PhoneBook();
-            book.AddPerson(p1);
-            book.AddPerson(p2);
+            Person p3 = new Person("Rana", "rana@email.dk", "67543492");         
 
-            Console.WriteLine(book.Search(p1.Number));
-            book.OverWrite(p1, "Andy", "andy@andy.dk", "33333333");
-            Console.WriteLine(book.Search(p1.Number));
+            PhoneBook.AddPerson(p1);
+            PhoneBook.AddPerson(p2);
+            PhoneBook.AddPerson(p3);
+            PhoneBook.GetAll();
+            PhoneBook.RemovePerson(p3);
+            PhoneBook.GetAll();
+            try
+            {
+                PhoneBook.Searchh("30276013");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+
 
 
         }

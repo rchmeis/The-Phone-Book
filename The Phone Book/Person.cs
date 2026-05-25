@@ -4,7 +4,7 @@ using System.Text;
 
 namespace The_Phone_Book
 {
-    internal class Person
+    public class Person
     {
         private string _name;
         private string _email;

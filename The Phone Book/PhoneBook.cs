@@ -4,41 +4,47 @@ using System.Text;
 
 namespace The_Phone_Book
 {
-    internal class PhoneBook
+    public static class PhoneBook
     {
-        private Dictionary<string, Person> _people = new Dictionary<string, Person>();
-        public Dictionary<string, Person> People
-        {
-            get => _people;
-            set => _people = value;
+        private static readonly Dictionary<string,Person> phonebook = new Dictionary<string, Person>();
 
-        }
-        public void AddPerson(Person p)
+        public static void AddPerson(Person p)
         {
-            People.Add(p.Number, p);
+            phonebook.Add(p.Number, p);
         }
 
-        public void RemovePerson(Person p)
+        public static void RemovePerson(Person p)
         {
-            People.Remove(p.Number);
+            phonebook.Remove(p.Number);
         }
-
-        public Person Search(string number)
+        public static Person Search(string number)
         {
-            return People[number];
-
+            phonebook.TryGetValue(number, out Person person);
+            return person;
+            
         }
-
-        public void OverWrite(Person p, string name, string email, string number)
+        public static Person Searchh(string number)
         {
-            if (People.ContainsKey(p.Number))
+            if (phonebook.ContainsKey(number))
             {
-                People[p.Number] = new Person(name, email, number);
+                return phonebook[number];
+            }
+            else
+            {
+                throw new Exception("Nummeret du indtastede findes ikke i telefonbogen");
+                return null;
             }
         }
-        public void Clear()
+        public static void ClearBook()
         {
-            People.Clear();
+            phonebook.Clear();
+        }
+        public static void GetAll()
+        {
+            foreach (var item in phonebook)
+            {
+                Console.WriteLine(item);
+            }
         }
         
     }
